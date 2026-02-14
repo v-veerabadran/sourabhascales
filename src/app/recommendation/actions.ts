@@ -1,7 +1,8 @@
 "use server";
 
-import { recommendScales, ScaleRecommendationOutput } from '@/ai/flows/scale-recommendation';
+import { recommendScales } from '@/ai/flows/scale-recommendation';
 import { z } from 'zod';
+import { products, Product } from '@/lib/data';
 
 const ScaleRecommendationInputSchema = z.object({
   usageScenario: z.string().min(10, "Please describe your usage scenario in more detail."),
@@ -13,9 +14,14 @@ const ScaleRecommendationInputSchema = z.object({
 
 type ScaleRecommendationInput = z.infer<typeof ScaleRecommendationInputSchema>;
 
+export type Recommendation = {
+  product: Product;
+  reason: string;
+};
+
 export type FormState = {
   message: string;
-  recommendations?: ScaleRecommendationOutput['recommendedScales'];
+  recommendations?: Recommendation[];
   errors?: {
     [key in keyof ScaleRecommendationInput]?: string[];
   };
@@ -49,11 +55,18 @@ export async function getScaleRecommendations(prevState: FormState, formData: Fo
 
   try {
     const result = await recommendScales(validatedFields.data);
-    if (result && result.recommendedScales.length > 0) {
-      return { message: 'Here are your recommendations!', recommendations: result.recommendedScales };
-    } else {
-      return { message: "We couldn't find a suitable scale. Please try refining your criteria." };
+    if (result && result.recommendations.length > 0) {
+      const recommendedProducts = result.recommendations.map(rec => {
+        const product = products.find(p => p.slug === rec.slug);
+        return { product, reason: rec.reason };
+      }).filter(item => item.product); // Filter out any not found products
+
+      if (recommendedProducts.length > 0) {
+          return { message: 'Here are your recommendations!', recommendations: recommendedProducts as Recommendation[] };
+      }
     }
+    return { message: "We couldn't find a suitable scale. Please try refining your criteria." };
+
   } catch (error) {
     console.error('Scale Recommendation Error:', error);
     return { message: 'An unexpected error occurred while generating recommendations. Please try again later.' };

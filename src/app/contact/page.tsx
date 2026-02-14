@@ -44,15 +44,15 @@ export default function ContactPage() {
             <div className="mt-8 space-y-4">
               <div className="flex items-center gap-4">
                 <Mail className="h-6 w-6 text-primary" />
-                <span className="text-muted-foreground">support@sourabhascales.com</span>
+                <span className="text-muted-foreground">sourabhascales@gmail.com</span>
               </div>
               <div className="flex items-center gap-4">
                 <Phone className="h-6 w-6 text-primary" />
-                <span className="text-muted-foreground">+1 (555) 123-4567</span>
+                <span className="text-muted-foreground">+91 9972970444</span>
               </div>
               <div className="flex items-center gap-4">
                 <MapPin className="h-6 w-6 text-primary" />
-                <span className="text-muted-foreground">123 Precision Way, Measureville, 98765</span>
+                <span className="text-muted-foreground">Chamrajnagar Near old busstand - 571313</span>
               </div>
             </div>
           </div>

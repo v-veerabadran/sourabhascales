@@ -1,15 +1,21 @@
 "use client";
 
+import Image from 'next/image';
+import Link from 'next/link';
 import { useFormStatus } from 'react-dom';
 import { useActionState } from 'react';
-import { Scale, BrainCircuit, Check } from 'lucide-react';
-import { getScaleRecommendations, FormState } from '@/app/recommendation/actions';
+import { BrainCircuit } from 'lucide-react';
+
+import { getScaleRecommendations, FormState, Recommendation } from '@/app/recommendation/actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Skeleton } from './ui/skeleton';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Badge } from './ui/badge';
+import { Product } from '@/lib/data';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -24,6 +30,43 @@ function SubmitButton() {
         'Get Recommendation'
       )}
     </Button>
+  );
+}
+
+function RecommendationCard({ recommendation }: { recommendation: Recommendation }) {
+  const { product, reason } = recommendation;
+  const productImage = PlaceHolderImages.find((img) => img.id === product.imageId);
+
+  return (
+    <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
+      {productImage && (
+        <div className="relative aspect-video w-full">
+          <Image
+            src={productImage.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, 640px"
+            data-ai-hint={productImage.imageHint}
+          />
+        </div>
+      )}
+      <CardContent className="p-6">
+        <Badge variant="secondary">{product.category}</Badge>
+        <h4 className="mt-2 text-xl font-headline font-bold">{product.name}</h4>
+        <div className="mt-4">
+          <h5 className="font-semibold">Why it's recommended for you:</h5>
+          <p className="text-muted-foreground text-sm">"{reason}"</p>
+        </div>
+        <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
+      </CardContent>
+      <CardFooter className="flex items-center justify-between bg-secondary/30 p-6">
+        <p className="text-xl font-bold">${product.price}</p>
+        <Button asChild>
+          <Link href={`/products/${product.slug}`}>View Product</Link>
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }
 
@@ -83,48 +126,26 @@ export default function RecommendationForm() {
       </Card>
       
       {pending && (
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-6 w-1/2" />
-            <Skeleton className="h-4 w-3/4" />
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-          </CardContent>
-        </Card>
+        <div className="space-y-6">
+          <Card>
+            <CardContent className="p-6">
+              <Skeleton className="h-40 w-full" />
+              <div className="mt-4 space-y-2">
+                <Skeleton className="h-6 w-1/2" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-full" />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       )}
 
       {state.recommendations && (
         <div>
-          <h3 className="text-2xl font-headline font-bold text-center mb-4">{state.message}</h3>
+          <h3 className="text-2xl font-headline font-bold text-center mb-6">{state.message}</h3>
           <div className="space-y-6">
             {state.recommendations.map((rec, index) => (
-              <Card key={index} className="bg-secondary/50">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Scale className="text-primary"/>
-                    {rec.modelSuggestion || rec.name}
-                  </CardTitle>
-                  <CardDescription>{rec.category}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold">Why it's a good fit:</h4>
-                    <p className="text-muted-foreground">{rec.suitabilityReason}</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Key Specifications:</h4>
-                    <p className="text-muted-foreground">{rec.keySpecifications}</p>
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Check className="w-4 h-4 text-green-500" />
-                    Ideal for: {rec.idealCustomerProfile}
-                  </div>
-                </CardFooter>
-              </Card>
+              <RecommendationCard key={index} recommendation={rec} />
             ))}
           </div>
         </div>
