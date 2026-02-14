@@ -1,7 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useRef } from 'react';
+import { useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useRef } from 'react';
 import { CheckCircle } from 'lucide-react';
 
 import { submitContactForm } from '@/app/contact/actions';
@@ -22,7 +22,7 @@ function SubmitButton() {
 
 export default function ContactForm() {
   const initialState = { message: '', errors: {}, success: false };
-  const [state, dispatch] = useFormState(submitContactForm, initialState);
+  const [state, dispatch] = useActionState(submitContactForm, initialState);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {

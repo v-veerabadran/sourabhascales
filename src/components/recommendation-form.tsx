@@ -1,7 +1,8 @@
 "use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { Scale, BrainCircuit, Check, CornerDownRight } from 'lucide-react';
+import { useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { Scale, BrainCircuit, Check } from 'lucide-react';
 import { getScaleRecommendations, FormState } from '@/app/recommendation/actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -28,7 +29,7 @@ function SubmitButton() {
 
 export default function RecommendationForm() {
   const initialState: FormState = { message: '', errors: {} };
-  const [state, dispatch] = useFormState(getScaleRecommendations, initialState);
+  const [state, dispatch] = useActionState(getScaleRecommendations, initialState);
   const { pending } = useFormStatus();
 
   return (
