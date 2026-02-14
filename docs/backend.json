@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a weight scale product offered by Sourabha Scales Online.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Product entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the weight scale product."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the product, highlighting its features and benefits."
+        },
+        "specifications": {
+          "type": "string",
+          "description": "Technical specifications or features of the product. This can be a structured string (e.g., JSON string) or plain text."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to the primary image of the product.",
+          "format": "uri"
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the product in its local currency."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Indicates if the product is currently available for purchase or display."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "imageUrl",
+        "available"
+      ]
+    },
+    "Review": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Review",
+      "type": "object",
+      "description": "Represents a customer review for a specific product.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Review entity."
+        },
+        "productId": {
+          "type": "string",
+          "description": "Reference to the Product being reviewed. (Relationship: Product 1:N Review)"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "The name of the customer who submitted the review."
+        },
+        "rating": {
+          "type": "number",
+          "description": "The star rating given by the customer (e.g., 1 to 5)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "The text content of the customer's review."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "The date and time when the review was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "customerName",
+        "rating",
+        "comment",
+        "submissionDate"
+      ]
+    },
+    "ContactSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactSubmission",
+      "type": "object",
+      "description": "Represents an inquiry submitted by a customer through the contact form.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactSubmission entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the customer submitting the inquiry."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the customer for replies.",
+          "format": "email"
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject line of the inquiry."
+        },
+        "message": {
+          "type": "string",
+          "description": "The full message content of the customer's inquiry."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "The date and time when the inquiry was submitted.",
+          "format": "date-time"
+        },
+        "isHandled": {
+          "type": "boolean",
+          "description": "Indicates if the inquiry has been processed or responded to."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "subject",
+        "message",
+        "submissionDate"
+      ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Represents a positive customer testimonial showcased on the website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Testimonial entity."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "The name of the customer providing the testimonial."
+        },
+        "location": {
+          "type": "string",
+          "description": "The customer's location or affiliation (optional)."
+        },
+        "quote": {
+          "type": "string",
+          "description": "The actual text of the customer's testimonial."
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "An optional number to determine the order of display on the website."
+        },
+        "isApproved": {
+          "type": "boolean",
+          "description": "Indicates if the testimonial has been approved for public display."
+        }
+      },
+      "required": [
+        "id",
+        "customerName",
+        "quote",
+        "isApproved"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Collection for all weight scale products offered by Sourabha Scales Online. Documents are publicly readable; write access is restricted to administrators."
+        }
+      },
+      {
+        "path": "/products/{productId}/reviews/{reviewId}",
+        "definition": {
+          "entityName": "Review",
+          "schema": {
+            "$ref": "#/backend/entities/Review"
+          },
+          "description": "Subcollection of reviews for a specific product. Documents are publicly readable. Each review includes a denormalized 'customerUid' for author-based write access control. Admin users have full control.",
+          "params": [
+            {
+              "name": "productId",
+              "description": "The unique identifier of the product this review belongs to."
+            },
+            {
+              "name": "reviewId",
+              "description": "The unique identifier of the customer review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contactSubmissions/{submissionId}",
+        "definition": {
+          "entityName": "ContactSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/ContactSubmission"
+          },
+          "description": "Collection for inquiries submitted via the contact form. Documents can be created by any user (authenticated or anonymous); read/update/delete access is restricted to administrators."
+        }
+      },
+      {
+        "path": "/testimonials/{testimonialId}",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Collection for positive customer testimonials. Documents with 'isApproved: true' are publicly readable; administrators have full write access and can manage the 'isApproved' status."
+        }
+      },
+      {
+        "path": "/adminRoles/{adminUid}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/AdminRole"
+          },
+          "description": "Dedicated collection for Database Access Control (DBAC). Each document represents an administrator, where the document ID is the user's UID. The existence of a document signifies administrative privilege. This enables authorization checks without custom claims.",
+          "params": [
+            {
+              "name": "adminUid",
+              "description": "The unique user ID (UID) of an administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and debuggable by strictly adhering to the core design principles and strategic mandates. Each collection's security posture is homogeneous, simplifying Firestore security rules. Authorization independence is paramount, achieved by ensuring all authorization checks can be performed on the document itself, its path, or by querying dedicated role collections, thus eliminating the need for `get()` calls on parent documents within rules. This also enables atomic operations.\n\n**Authorization Independence via Denormalization & Structural Segregation:**\n*   **Products (`/products/{productId}`):** This is a top-level collection. Products are public read, with administrative write access. All authorization checks are self-contained. `list` operations are secure as all documents are publicly readable.\n*   **Reviews (`/products/{productId}/reviews/{reviewId}`):** Reviews are a subcollection of products, placing them contextually. Each `Review` document is assumed to include a `customerUid` field (denormalized from the user's authentication context upon creation). This `customerUid` allows for `request.auth.uid == resource.data.customerUid` checks, enabling users to manage only their own reviews without needing to read any parent `Product` data. Public `list` operations on `/products/{productId}/reviews` are secure as all reviews are publicly readable.\n*   **Contact Submissions (`/contactSubmissions/{submissionId}`):** A top-level collection for customer inquiries. Any user can create a submission. Read/update/delete access is restricted to administrators. `list` operations are secure as non-admin users will be denied access by rules.\n*   **Testimonials (`/testimonials/{testimonialId}`):** A top-level collection for customer testimonials. Public users can only read documents where `isApproved: true`. Administrators have full read/write access. `list` operations for public users will be securely filtered by the `isApproved` field, adhering to Query-as-Permission (QAP) principles.\n*   **Admin Roles (`/adminRoles/{adminUid}`):** This collection is a core component for Database Access Control (DBAC). It stores marker documents (e.g., `{ active: true }`) where the document ID (`adminUid`) is the UID of an administrator. Authorization rules can then check for the existence of `request.auth.uid` in this collection to grant administrative privileges. This ensures role-based access is database-driven and does not rely on custom claims, promoting Authorization Independence.\n\n**Query-as-Permission (QAP) Support:**\n*   `products`: Public read for all documents, so `list` queries are inherently secure.\n*   `products/{productId}/reviews`: Public read for all documents, so `list` queries are inherently secure.\n*   `contactSubmissions`: Only administrators can read, preventing unauthorized `list` access.\n*   `testimonials`: Rules will enforce `where('isApproved', '==', true)` for public `list` queries, ensuring only approved testimonials are visible. Admins can bypass this filter.\n\nThis structure prioritizes explicit authorization logic within documents or dedicated role collections, minimizing rule complexity and maximizing security."
+  }
+}

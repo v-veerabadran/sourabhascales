@@ -1,0 +1,168 @@
+rules_version = '2';
+
+/**
+ * @file firestore.rules
+ * @description Security rules for the Sourabha Scales Online Firestore database.
+ *
+ * @section Core Philosophy
+ * This ruleset establishes a secure-by-default environment with varying access levels
+ * based on collection purpose. It mixes publicly readable data (like products and reviews)
+ * with admin-managed content and user-specific write permissions. A dedicated '/adminRoles'
+ * collection is used for a robust and performant role-based access control (RBAC) system.
+ *
+ * @section Data Structure
+ * The data is organized into several top-level collections:
+ * - /products: Publicly visible product catalog.
+ * - /contactSubmissions: A write-only "drop-box" for customer inquiries.
+ * - /testimonials: A collection of customer testimonials, with public visibility controlled by an 'isApproved' flag.
+ * - /adminRoles: A private collection mapping user UIDs to administrator roles.
+ *
+ * Nested data is used for product-specific reviews:
+ * - /products/{productId}/reviews: User-submitted reviews for a product.
+ *
+ * @section Key Security Decisions
+ * - Admin Access: Administrative privileges are granted if a user's UID exists as a
+ *   document ID within the `/adminRoles` collection. This is checked using a performant `exists()` call.
+ * - Public vs. Private Content: The `/testimonials` collection contains both public (approved) and
+ *   private (pending) documents. To prevent data leakage, public 'list' operations are disallowed.
+ *   Public users can only 'get' a testimonial directly if its 'isApproved' flag is true. This is
+ *   a critical security measure to avoid leaking unapproved content via broad queries.
+ * - User-Owned Content: Users can create, update, and delete their own reviews under a product. This
+ *   is enforced by checking a denormalized 'customerUid' field on each review document.
+ * - Default Deny: Unspecified paths or permissions are implicitly denied.
+ *
+ * @section Denormalization for Authorization
+ * To create simpler and more performant rules, this ruleset relies on denormalization:
+ * - Review Ownership: Each document in `/products/{productId}/reviews` must contain a
+ *   `customerUid` field storing the UID of the author. This allows for direct ownership
+ *   checks without needing `get()` calls to other collections.
+ * - Admin Roles: Instead of using custom claims, admin status is denormalized into the
+ *   `/adminRoles/{uid}` collection, enabling fast lookups directly within the rules.
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --------------------------------
+    // Helper Functions
+    // --------------------------------
+
+    /**
+     * Returns true if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently authenticated user has administrative privileges.
+     * Admin status is determined by the existence of a document in the /adminRoles collection
+     * where the document ID matches the user's UID.
+     */
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/adminRoles/$(request.auth.uid));
+    }
+
+    /**
+     * Checks if a document exists before an update or delete operation.
+     * This is a critical check to ensure rules are not bypassed on non-existent paths.
+     */
+    function isExistingDocument() {
+      return resource != null;
+    }
+
+    /**
+     * Validates that the user creating a review is setting themselves as the owner.
+     * Checks the 'customerUid' field on the incoming document data.
+     * NOTE: This rule assumes a 'customerUid' field exists on each review document.
+     */
+    function isNewReviewOwner() {
+      return isSignedIn() && request.resource.data.customerUid == request.auth.uid;
+    }
+
+    /**
+     * Validates that the user updating/deleting a review is the original owner.
+     * Checks the 'customerUid' field on the existing document.
+     * NOTE: This rule assumes a 'customerUid' field exists on each review document.
+     */
+    function isExistingReviewOwner() {
+      return isSignedIn() && isExistingDocument() && resource.data.customerUid == request.auth.uid;
+    }
+    
+    /**
+     * Enforces immutability for critical relational fields on a Review document during an update.
+     * Prevents re-assigning a review to a different user or product.
+     */
+    function reviewFieldsAreImmutable() {
+      return request.resource.data.customerUid == resource.data.customerUid
+          && request.resource.data.productId == resource.data.productId;
+    }
+
+
+    // --------------------------------
+    // Collection Rules
+    // --------------------------------
+
+    /**
+     * @description Publicly readable product catalog. Writes are restricted to admins.
+     * @path /products/{productId}
+     * @allow (get) Anyone, including unauthenticated users, can read a product.
+     * @deny (create) An authenticated non-admin user cannot create a new product.
+     * @principle Public read with admin-only writes.
+     */
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description User-submitted reviews for a product. Publicly readable.
+     * @path /products/{productId}/reviews/{reviewId}
+     * @allow (create) An authenticated user can create a review for a product.
+     * @deny (update) A user cannot update a review written by another user.
+     * @principle Enforces document ownership for writes while allowing public reads.
+     */
+    match /products/{productId}/reviews/{reviewId} {
+      allow get, list: if true;
+      allow create: if isNewReviewOwner();
+      allow update: if (isExistingReviewOwner() || isAdmin()) && reviewFieldsAreImmutable();
+      allow delete: if isExistingReviewOwner() || isAdmin();
+    }
+
+    /**
+     * @description A "drop-box" for customer contact inquiries.
+     * @path /contactSubmissions/{submissionId}
+     * @allow (create) Any user (authenticated or not) can submit a contact form.
+     * @deny (get) A user cannot read back their own or any other submission.
+     * @principle Write-only for public, full access for admins.
+     */
+    match /contactSubmissions/{submissionId} {
+      allow create: if true;
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Customer testimonials. Approved testimonials are publicly visible.
+     * @path /testimonials/{testimonialId}
+     * @allow (get) Anyone can read a testimonial IF it has been approved (`isApproved == true`).
+     * @deny (list) Public users cannot list the entire collection to prevent leaking unapproved testimonials.
+     * @deny (create) Non-admins cannot create new testimonials.
+     * @principle Conditional public read with admin-only writes and list protection.
+     */
+    match /testimonials/{testimonialId} {
+      allow get: if isAdmin() || (isExistingDocument() && resource.data.isApproved == true);
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+    
+    /**
+     * @description Manages admin role assignments. Access is restricted to other admins.
+     * @path /adminRoles/{adminUid}
+     * @allow (create) An existing admin can grant admin rights to another user.
+     * @deny (get) A non-admin user cannot check if another user is an admin.
+     * @principle Restricts privilege management to already privileged users.
+     */
+    match /adminRoles/{adminUid} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+  }
+}
