@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A stylish hero image showcasing a collection of modern weight scales.",
+      "imageUrl": "https://images.unsplash.com/photo-1627668306651-33114d40ae30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBzY2FsZXN8ZW58MHx8fHwxNzcxMDQ0MTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern scales"
+    },
+    {
+      "id": "product-personal-1",
+      "description": "A digital personal body scale.",
+      "imageUrl": "https://images.unsplash.com/photo-1679216589774-0814532f8f25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYXRocm9vbSUyMHNjYWxlfGVufDB8fHx8MTc3MTA0NDE1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bathroom scale"
+    },
+    {
+      "id": "product-kitchen-1",
+      "description": "A sleek digital kitchen scale.",
+      "imageUrl": "https://images.unsplash.com/photo-1758840743544-ee7bcb49f622?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxraXRjaGVuJTIwc2NhbGV8ZW58MHx8fHwxNzcxMDQ0MTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kitchen scale"
+    },
+    {
+      "id": "product-industrial-1",
+      "description": "A heavy-duty industrial platform scale.",
+      "imageUrl": "https://images.unsplash.com/photo-1599123714090-3ca3d67abc89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwc2NhbGV8ZW58MHx8fHwxNzcxMDQ0MTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "industrial scale"
+    },
+    {
+      "id": "product-precision-1",
+      "description": "A high-precision jewelry scale.",
+      "imageUrl": "https://images.unsplash.com/photo-1725918319106-d74d6abb1c29?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxqZXdlbHJ5JTIwc2NhbGV8ZW58MHx8fHwxNzcxMDQ0MTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "jewelry scale"
+    },
+    {
+      "id": "product-shipping-1",
+      "description": "A postal shipping scale.",
+      "imageUrl": "https://images.unsplash.com/photo-1763887487478-dba734cd204c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaGlwcGluZyUyMHNjYWxlfGVufDB8fHx8MTc3MTA0NDE1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shipping scale"
+    },
+    {
+      "id": "product-personal-2",
+      "description": "A smart body composition scale.",
+      "imageUrl": "https://images.unsplash.com/photo-1760553120312-2821bf54e767?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbWFydCUyMHNjYWxlfGVufDB8fHx8MTc3MTA0NDE1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smart scale"
+    },
+    {
+      "id": "about-us-image",
+      "description": "The Sourabha Scales workshop.",
+      "imageUrl": "https://images.unsplash.com/photo-1581092163144-b7ae3c00adbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29ya3Nob3AlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MTA0NDE1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "workshop technology"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Avatar for a customer testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Avatar for a customer testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Avatar for a customer testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "contact-us-image",
+      "description": "An image for the contact page header.",
+      "imageUrl": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjdXN0b21lciUyMHNlcnZpY2V8ZW58MHx8fHwxNzcxMDIwNDI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "customer service"
+    }
+  ]
 }
