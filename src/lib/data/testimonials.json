@@ -1,0 +1,24 @@
+
+[
+  {
+    "id": 1,
+    "name": "Alex Johnson",
+    "location": "Fitness Coach",
+    "comment": "The Smart Body Scale from Sourabha is a key tool for my clients. It's reliable, accurate, and the app makes tracking progress effortless. A top-quality product!",
+    "avatarId": "avatar-1"
+  },
+  {
+    "id": 2,
+    "name": "Maria Garcia",
+    "location": "Home Baker",
+    "comment": "I can't imagine my kitchen without my Sourabha kitchen scale. It has taken my baking to the next level. Every measurement is spot on. Thank you!",
+    "avatarId": "avatar-2"
+  },
+  {
+    "id": 3,
+    "name": "David Chen",
+    "location": "Warehouse Manager",
+    "comment": "We've put their industrial scales through the wringer, and they just keep performing. Durable, dependable, and worth every penny. Sourabha Scales is our go-to.",
+    "avatarId": "avatar-3"
+  }
+]
