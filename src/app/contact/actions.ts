@@ -1,6 +1,8 @@
 'use server';
 
 import { z } from 'zod';
+import { initializeFirebase, addDocumentNonBlocking } from '@/firebase';
+import { collection, serverTimestamp } from 'firebase/firestore';
 
 const ContactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -33,12 +35,27 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
     };
   }
 
-  // In a real app, you'd send an email, save to a DB, etc.
-  // For this demo, we'll just log it and return success.
-  console.log("New contact form submission:", validatedFields.data);
+  try {
+    const { firestore } = initializeFirebase();
+    const submissionsCollection = collection(firestore, 'contactSubmissions');
+    
+    addDocumentNonBlocking(submissionsCollection, {
+      ...validatedFields.data,
+      submissionDate: serverTimestamp(),
+      isHandled: false,
+    });
 
-  return {
-    message: "Thank you for your message! We'll get back to you soon.",
-    success: true,
-  };
+    return {
+      message: "Thank you for your message! We'll get back to you soon.",
+      success: true,
+    };
+  } catch (e) {
+    console.error(e);
+    // In a real app, you might want to return a more specific error message
+    // based on the type of error.
+    return {
+      message: 'An unexpected error occurred while submitting the form. Please try again later.',
+      success: false,
+    }
+  }
 }

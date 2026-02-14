@@ -91,10 +91,6 @@
       "type": "object",
       "description": "Represents an inquiry submitted by a customer through the contact form.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the ContactSubmission entity."
-        },
         "name": {
           "type": "string",
           "description": "The name of the customer submitting the inquiry."
@@ -103,10 +99,6 @@
           "type": "string",
           "description": "The email address of the customer for replies.",
           "format": "email"
-        },
-        "subject": {
-          "type": "string",
-          "description": "The subject line of the inquiry."
         },
         "message": {
           "type": "string",
@@ -123,10 +115,8 @@
         }
       },
       "required": [
-        "id",
         "name",
         "email",
-        "subject",
         "message",
         "submissionDate"
       ]
