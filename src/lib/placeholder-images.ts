@@ -7,4 +7,14 @@ export type ImagePlaceholder = {
   imageHint: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = data.placeholderImages;
+const allImages: ImagePlaceholder[] = [
+  data.home.hero,
+  ...data.products,
+  data.about.main,
+  ...data.testimonials.avatars,
+  data.contact.header
+];
+
+export const PlaceHolderImages: ImagePlaceholder[] = allImages;
+
+export const placeholderImageSections: typeof data = data;

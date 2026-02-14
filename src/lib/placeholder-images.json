@@ -1,11 +1,13 @@
 {
-  "placeholderImages": [
-    {
+  "home": {
+    "hero": {
       "id": "hero-image",
       "description": "A stylish hero image showcasing a collection of modern weight scales.",
       "imageUrl": "https://images.unsplash.com/photo-1627668306651-33114d40ae30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBzY2FsZXN8ZW58MHx8fHwxNzcxMDQ0MTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern scales"
-    },
+    }
+  },
+  "products": [
     {
       "id": "product-personal-1",
       "description": "A digital personal body scale.",
@@ -41,36 +43,44 @@
       "description": "A smart body composition scale.",
       "imageUrl": "https://images.unsplash.com/photo-1760553120312-2821bf54e767?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbWFydCUyMHNjYWxlfGVufDB8fHx8MTc3MTA0NDE1NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "smart scale"
-    },
-    {
+    }
+  ],
+  "about": {
+    "main": {
       "id": "about-us-image",
       "description": "The Sourabha Scales workshop.",
       "imageUrl": "https://images.unsplash.com/photo-1581092163144-b7ae3c00adbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29ya3Nob3AlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MTA0NDE1NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "workshop technology"
-    },
-    {
-      "id": "avatar-1",
-      "description": "Avatar for a customer testimonial.",
-      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
-    },
-    {
-      "id": "avatar-2",
-      "description": "Avatar for a customer testimonial.",
-      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
-    },
-    {
-      "id": "avatar-3",
-      "description": "Avatar for a customer testimonial.",
-      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
-    },
-    {
+    }
+  },
+  "testimonials": {
+    "avatars": [
+      {
+        "id": "avatar-1",
+        "description": "Avatar for a customer testimonial.",
+        "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "imageHint": "person portrait"
+      },
+      {
+        "id": "avatar-2",
+        "description": "Avatar for a customer testimonial.",
+        "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "imageHint": "person portrait"
+      },
+      {
+        "id": "avatar-3",
+        "description": "Avatar for a customer testimonial.",
+        "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA5MzM1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "imageHint": "person portrait"
+      }
+    ]
+  },
+  "contact": {
+    "header": {
       "id": "contact-us-image",
       "description": "An image for the contact page header.",
       "imageUrl": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjdXN0b21lciUyMHNlcnZpY2V8ZW58MHx8fHwxNzcxMDIwNDI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "customer service"
     }
-  ]
+  }
 }
